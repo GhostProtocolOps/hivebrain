@@ -41,9 +41,20 @@ gateway = UserGateway()
 ceo = get_ceo()
 healer = DynamicLaneHealer()
 
-def handle_mcp_request(engine: HIVEBrainEngine, req: Dict[str, Any]) -> Dict[str, Any]:
+def handle_mcp_request(engine: HIVEBrainEngine, req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     method = req.get("method")
     msg_id = req.get("id")
+
+    # Notifications in JSON-RPC 2.0 / MCP MUST NOT produce a response
+    if msg_id is None or (method and (method.startswith("notifications/") or method == "initialized")):
+        return None
+
+    if method == "ping":
+        return {
+            "jsonrpc": "2.0",
+            "id": msg_id,
+            "result": {}
+        }
 
     if method == "initialize":
         return {
@@ -270,8 +281,9 @@ def main():
             try:
                 req = json.loads(line)
                 res = handle_mcp_request(engine, req)
-                sys.stdout.write(json.dumps(res) + "\n")
-                sys.stdout.flush()
+                if res is not None:
+                    sys.stdout.write(json.dumps(res) + "\n")
+                    sys.stdout.flush()
             except Exception as err:
                 err_res = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {str(err)}"}}
                 sys.stdout.write(json.dumps(err_res) + "\n")

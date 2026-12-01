@@ -81,7 +81,7 @@ class HIVEBrainEngine:
         return self.concurrency.reserve_entities(entity_ids=entity_ids, agent_id=agent_id, ttl_ms=ttl_ms)
 
     def distill(self, days_threshold: int = 5, dry_run: bool = False) -> Dict[str, Any]:
-        return self.distillation.distill(days_threshold=days_threshold, dry_run=dry_run)
+        return self.distillation.run_distillation(days_threshold=days_threshold, dry_run=dry_run)
 
     def status(self) -> Dict[str, Any]:
         """Overview of the 4 database layers, reservations, and telemetry."""
