@@ -1,0 +1,23 @@
+{
+  "name": "@hivebrain/paperclip-multibridge-adapter",
+  "version": "1.0.0",
+  "description": "Paperclip external local adapter wrapping HIVEBrain Multi-Bridge (APInex Free Tier Qwen/GPT-6/Gemini/Kimi/DeepSeek, Direct DeepSeek API, Codex Pro CLI, and Claude CLI)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "keywords": [
+    "paperclip",
+    "adapter",
+    "hivebrain",
+    "multi-bridge",
+    "apinex",
+    "deepseek",
+    "codex"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
